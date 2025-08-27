@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Naruto</title>
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Font Awesome 6.6.0 Free CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="naruto-image">
+        <div class="logo">
+          <img src="img/logo.png" alt="" />
+        </div>
+      </div>
+
+      <div class="content">
+        <img src="img/naruto/1.jpg" alt="" class="cover" />
+
+        <nav class="navigation">
+          <ul class="navbar">
+            <li class="nav-link active"><a href="index.html">Trang Chủ</a></li>
+            <li class="nav-link"><a href="series.html">Nổi Bật</a></li>
+            <li class="nav-link"><a href="categoria.html">Phân Loại</a></li>
+            <li class="nav-link"><a href="about.html">Khác</a></li>
+          </ul>
+        </nav>
+
+        <div class="about">
+          <div class="logo">MMG Global</div>
+          <div class="title">Action Movies</div>
+          <div class="topic">RanBow-Z</div>
+          <div class="des">
+            Câu chuyện xoay quanh Uzumaki Naruto, một ninja trẻ muốn tìm cách
+            khẳng định mình để được mọi người công nhận và nuôi ước mơ trở thành
+            Hokage - người lãnh đạo Làng Lá. Cốt truyện được chia làm hai phần –
+            phần đầu lấy bối cảnh vài năm trước tuổi thiếu niên (Naruto
+            Dattebayo) và phần thứ hai là ở tuổi thiếu niên của Naruto (Naruto
+            Shippuden).
+          </div>
+          <div class="imdb">
+            <i class="fa-solid fa-star"></i>
+            <span>7</span>/10
+          </div>
+
+          <div class="buttons">
+            <a href="naruto.html" class="action-btn">Xem ngay</a>
+            <a href="about.html" class="action-btn">More</a>
+          </div>
+        </div>
+
+        <div class="cards">
+          <a href="#" class="card">
+            <div class="image">
+              <img src="img/main.jpg" alt="" />
+              <div class="epi-content">
+                <div class="title">Es 1</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="video/R-Es2.mp4" class="card">
+            <div class="image">
+              <img src="img/num3.jpg" alt="" />
+              <div class="epi-content">
+                <div class="title">Es 2</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="video/R-Es3.mp4" class="card">
+            <div class="image">
+              <img src="img/num4.jpg" alt="" />
+              <div class="epi-content">
+                <div class="title">Es 3</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="video/R-Es4.mp4" class="card">
+            <div class="image">
+              <img src="img/num5.jpg" alt="" />
+              <div class="epi-content">
+                <div class="title">Es 4</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="video/R-Es5.mp4" class="card">
+            <div class="image">
+              <img src="img/num6.jpg" alt="" />
+              <div class="epi-content">
+                <div class="title">Es 5</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="video/R-Es6.mp4" class="card">
+            <div class="image">
+              <img src="img/num7.jpg" alt="" />
+              <div class="epi-content">
+                <div class="title">Es 6</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="video/R-Es7.mp4" class="card">
+            <div class="image">
+              <img src="img/num8.jpg" alt="" />
+              <div class="epi-content">
+                <div class="title">Es 7</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="video/R-Es8.mp4" class="card">
+            <div class="image">
+              <img src="img/num9.jpg" alt="" />
+              <div class="epi-content">
+                <div class="title">Es 8</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="video/R-Es9.mp4" class="card">
+            <div class="image">
+              <img src="img/num10.jpg" alt="" />
+              <div class="epi-content">
+                <div class="title">Es 9</div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script>
+    const slider = document.querySelector(".cards");
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+
+    slider.addEventListener("mousedown", (e) => {
+      isDown = true;
+      slider.classList.add("active");
+      startX = e.pageX - slider.offsetLeft;
+      scrollLeft = slider.scrollLeft;
+    });
+
+    slider.addEventListener("mouseleave", () => {
+      isDown = false;
+      slider.classList.remove("active");
+    });
+
+    slider.addEventListener("mouseup", () => {
+      isDown = false;
+      slider.classList.remove("active");
+    });
+
+    slider.addEventListener("mousemove", (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - slider.offsetLeft;
+      const walk = (x - startX) * 2; // tốc độ kéo
+      slider.scrollLeft = scrollLeft - walk;
+    });
+  </script>
+</html>

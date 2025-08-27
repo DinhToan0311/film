@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ranbow-z Series | Anime</title>
+    <link rel="stylesheet" href="css/ranbow.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://kit.fontawesome.com/a076d05399.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <nav class="navigation episode-nav">
+      <div class="logo">
+        <img src="img/logo.png" alt="" />
+      </div>
+      <ul class="navbar">
+        <li class="nav-link"><a href="index.html">Trang Chủ</a></li>
+        <li class="nav-link"><a href="series.html">Nổi Bật</a></li>
+        <li class="nav-link"><a href="naruto.html">Phân Loại</a></li>
+        <li class="nav-link"><a href="about.html">Khác</a></li>
+      </ul>
+    </nav>
+    <main class="anime-container">
+      <!-- PHẦN 1: Thông tin phim và trailer -->
+      <section class="top-section">
+        <div class="poster-container">
+          <img src="img/rainbow/num1.jpg" alt="Demon Slayers Poster" />
+        </div>
+
+        <div class="info">
+          <h1 class="title">RanBow-Z</h1>
+          <p class="description">
+            Rainbow‑Z là kênh hoạt hình Gacha kể lại những câu chuyện học đường,
+            tình bạn và cảm xúc tuổi mới lớn. Mỗi video đều mang màu sắc nhẹ
+            nhàng, dễ thương và gần gũi với lứa tuổi thanh thiếu niên. Nội dung
+            thường xoay quanh các nhân vật trẻ vượt qua thử thách, khám phá bản
+            thân và trưởng thành. Video có thời lượng trung bình 20–30 phút, phù
+            hợp để giải trí và thư giãn. Đây là điểm đến lý tưởng cho khán giả
+            yêu thích hoạt hình học đường mang tính nhân văn.
+          </p>
+
+          <div class="metadata">
+            <p><strong>Tình Trạng: </strong> Hoàn Thành</p>
+            <p><strong>Mùa: </strong> 2025</p>
+            <p><strong>Số Tập: </strong> 26</p>
+            <p><strong>Đối Tượng: </strong> Trẻ Em</p>
+            <p><strong>Thể loại: </strong>Hoạt Hình</p>
+            <p><strong>Thời lượng: </strong>21-22p</p>
+          </div>
+
+          <div class="rating">
+            <span>Đánh Giá 8.4</span>
+            <span class="stars">⭐️⭐️⭐️⭐️☆</span>
+          </div>
+
+          <div class="tags">
+            <span>Hành Động</span>
+            <span>Hài Hước</span>
+            <span>Giáo Dục</span>
+            <span>Kịch Tính</span>
+            <span>13 +</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHẦN Video Player -->
+      <section class="video-player">
+        <video id="player" controls width="100%" poster="img/rainbow/19.jpg">
+          <source src="video/ranbow-z/R-Es1.mp4" type="video/mp4" />
+          Trình duyệt của bạn không hỗ trợ video.
+        </video>
+      </section>
+
+      <!-- PHẦN 2: Danh sách tập -->
+      <section class="episodes">
+        <h2>Danh sách Tập</h2>
+        <div class="episode-list">
+          <button class="episode-btn" onclick="changeEpisode(1)">Es 1</button>
+          <button class="episode-btn" onclick="changeEpisode(2)">Es 2</button>
+          <button class="episode-btn" onclick="changeEpisode(3)">Es 3</button>
+          <button class="episode-btn" onclick="changeEpisode(4)">Es 4</button>
+          <button class="episode-btn" onclick="changeEpisode(5)">Es 5</button>
+          <button class="episode-btn" onclick="changeEpisode(6)">Es 6</button>
+          <button class="episode-btn" onclick="changeEpisode(7)">Es 7</button>
+          <button class="episode-btn" onclick="changeEpisode(8)">Es 8</button>
+          <button class="episode-btn" onclick="changeEpisode(9)">Es 9</button>
+          <button class="episode-btn" onclick="changeEpisode(10)">Es 10</button>
+          <button class="episode-btn" onclick="changeEpisode(11)">Es 11</button>
+          <button class="episode-btn" onclick="changeEpisode(12)">Es 12</button>
+          <button class="episode-btn" onclick="changeEpisode(13)">Es 13</button>
+          <button class="episode-btn" onclick="changeEpisode(14)">Es 14</button>
+          <button class="episode-btn" onclick="changeEpisode(15)">Es 15</button>
+          <button class="episode-btn" onclick="changeEpisode(16)">Es 16</button>
+          <button class="episode-btn" onclick="changeEpisode(17)">Es 17</button>
+          <button class="episode-btn" onclick="changeEpisode(18)">Es 18</button>
+          <button class="episode-btn" onclick="changeEpisode(19)">Es 19</button>
+          <button class="episode-btn" onclick="changeEpisode(20)">Es 20</button>
+          <button class="episode-btn" onclick="changeEpisode(21)">Es 21</button>
+          <button class="episode-btn" onclick="changeEpisode(22)">Es 22</button>
+          <button class="episode-btn" onclick="changeEpisode(23)">Es 23</button>
+          <button class="episode-btn" onclick="changeEpisode(24)">Es 24</button>
+          <button class="episode-btn" onclick="changeEpisode(25)">Es 25</button>
+          <button class="episode-btn" onclick="changeEpisode(26)">Es 26</button>
+        </div>
+      </section>
+
+      <!-- PHẦN 3: Gợi ý phim -->
+      <section class="suggestions">
+        <h2>Phim Đề Xuất</h2>
+        <div class="suggest-grid">
+          <a href="onepiece.html" class="suggest-item">
+            <img src="img/num12.jpg" alt="One Piece" />
+            <p>One Piece</p>
+          </a>
+          <a href="dragonball.html" class="suggest-item">
+            <img src="img/num16.jpg" alt="Dragon Ball" />
+            <p>Dragon Ball Super</p>
+          </a>
+          <a href="jujutsukaisen.html" class="suggest-item">
+            <img src="img/jujutsu.jpg" alt="Jujutsu Kaisen" />
+            <p>Jujutsu Kaisen</p>
+          </a>
+          <a href="attackontitan.html" class="suggest-item">
+            <img src="img/aot.jpg" alt="Attack on Titan" />
+            <p>Attack on Titan</p>
+          </a>
+          <a href="naruto.html" class="suggest-item">
+            <img src="img/naruto.jpg" alt="Naruto" />
+            <p>Naruto</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- PHẦN 4: Bình luận -->
+      <section class="comments">
+        <h2>Bình luận</h2>
+        <textarea id="commentInput" placeholder="Viết bình luận..."></textarea>
+        <button onclick="addComment()">Gửi</button>
+        <div id="commentList"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-logo">MMG Global</div>
+        <p>&copy; 2025 MMG Global. Thanks For Watching.</p>
+      </div>
+    </footer>
+
+    <script>
+      const trailer = document.getElementById("trailer");
+      const commentInput = document.getElementById("commentInput");
+      const commentList = document.getElementById("commentList");
+
+      // 🔁 Hiện bình luận đã lưu khi tải lại trang
+      window.addEventListener("DOMContentLoaded", () => {
+        const savedComments =
+          JSON.parse(localStorage.getItem("comments")) || [];
+        savedComments.forEach((cmt) => renderComment(cmt));
+      });
+
+      // ✅ Thêm bình luận mới và lưu
+      function addComment() {
+        const text = commentInput.value.trim();
+        if (text) {
+          renderComment(text);
+
+          const saved = JSON.parse(localStorage.getItem("comments")) || [];
+          saved.unshift(text); // thêm vào đầu
+          localStorage.setItem("comments", JSON.stringify(saved));
+
+          commentInput.value = "";
+        }
+      }
+      // 👀 Hiển thị bình luận
+      function renderComment(text) {
+        const p = document.createElement("p");
+        p.textContent = text;
+        commentList.prepend(p);
+      }
+      //  video
+      function changeEpisode(num) {
+        const player = document.getElementById("player");
+        const source = player.querySelector("source");
+
+        // Giả sử file tên "R-Es1.mp4", "R-Es2.mp4",...
+        source.src = `video/ranbow-z/R-Es${num}.mp4`;
+        player.load(); // Nạp lại video
+        player.play(); // Tự phát lại
+      }
+    </script>
+  </body>
+</html>

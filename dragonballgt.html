@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dragonball Super</title>
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Font Awesome 6.6.0 Free CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="naruto-image">
+        <div class="logo">
+          <img src="img/logo.png" alt="" />
+        </div>
+      </div>
+
+      <div class="content">
+        <img src="img/dragonball/3.jpg" alt="" class="cover" />
+
+        <nav class="navigation">
+          <ul class="navbar">
+            <li class="nav-link active"><a href="index.html">Trang Chủ</a></li>
+            <li class="nav-link"><a href="series.html">Nổi Bật</a></li>
+            <li class="nav-link"><a href="categoria.html">Phân Loại</a></li>
+            <li class="nav-link"><a href="about.html">Khác</a></li>
+          </ul>
+        </nav>
+
+        <div class="about">
+          <div class="logo">MMG Global</div>
+          <div class="title">Action Series</div>
+          <div class="topic">Dragonball Super</div>
+          <div class="des">
+            Loạt phim kể về cuộc phiêu lưu của Son Goku và những người bạn của
+            anh bắt đầu từ sau cuộc chiến trong Majin Buu Saga, sau đó sẽ tiếp
+            đến câu chuyện của Dragon Ball Z: Battle of Gods và Dragon Ball Z:
+            Resurrection 'F' như vòng lập câu chuyện mới. Goku gặp gỡ những nhân
+            vật mới mạnh mẽ hơn nhiều và phải bảo vệ Trái Đất trước một vị thần
+            hủy diệt mạnh mẽ. Anh đạt được sức mạnh của một vị thần và học được
+            một trạng thái mới được phát hiện giúp Goku mạnh mẽ hơn cả các vị
+            thần trong vũ trụ của mình.
+          </div>
+          <div class="imdb">
+            <i class="fa-solid fa-star"></i>
+            <span>9.9</span>/10
+          </div>
+
+          <div class="buttons">
+            <a href="dragonball.html" class="action-btn">Xem ngay</a>
+            <a href="about.html" class="action-btn">More</a>
+          </div>
+        </div>
+
+        <div class="cards">
+          <a href="#" class="card">
+            <div class="image">
+              <img src="img/dragonball/3.png" alt="" />
+              <div class="epi-content">
+                <div class="title">Es 1</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="video/R-Es2.mp4" class="card">
+            <div class="image">
+              <img src="img/num3.jpg" alt="" />
+              <div class="epi-content">
+                <div class="title">Es 2</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="video/R-Es3.mp4" class="card">
+            <div class="image">
+              <img src="img/num4.jpg" alt="" />
+              <div class="epi-content">
+                <div class="title">Es 3</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="video/R-Es4.mp4" class="card">
+            <div class="image">
+              <img src="img/num5.jpg" alt="" />
+              <div class="epi-content">
+                <div class="title">Es 4</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="video/R-Es5.mp4" class="card">
+            <div class="image">
+              <img src="img/num6.jpg" alt="" />
+              <div class="epi-content">
+                <div class="title">Es 5</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="video/R-Es6.mp4" class="card">
+            <div class="image">
+              <img src="img/num7.jpg" alt="" />
+              <div class="epi-content">
+                <div class="title">Es 6</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="video/R-Es7.mp4" class="card">
+            <div class="image">
+              <img src="img/num8.jpg" alt="" />
+              <div class="epi-content">
+                <div class="title">Es 7</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="video/R-Es8.mp4" class="card">
+            <div class="image">
+              <img src="img/num9.jpg" alt="" />
+              <div class="epi-content">
+                <div class="title">Es 8</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="video/R-Es9.mp4" class="card">
+            <div class="image">
+              <img src="img/num10.jpg" alt="" />
+              <div class="epi-content">
+                <div class="title">Es 9</div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script>
+    const slider = document.querySelector(".cards");
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+
+    slider.addEventListener("mousedown", (e) => {
+      isDown = true;
+      slider.classList.add("active");
+      startX = e.pageX - slider.offsetLeft;
+      scrollLeft = slider.scrollLeft;
+    });
+
+    slider.addEventListener("mouseleave", () => {
+      isDown = false;
+      slider.classList.remove("active");
+    });
+
+    slider.addEventListener("mouseup", () => {
+      isDown = false;
+      slider.classList.remove("active");
+    });
+
+    slider.addEventListener("mousemove", (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - slider.offsetLeft;
+      const walk = (x - startX) * 2; // tốc độ kéo
+      slider.scrollLeft = scrollLeft - walk;
+    });
+  </script>
+</html>

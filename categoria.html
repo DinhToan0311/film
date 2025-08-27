@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rainbow-Z</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      body {
+        font-family: sans-serif;
+      }
+
+      .search-filter-bar {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 0 30px;
+        margin: 20px 0;
+        position: relative;
+        z-index: 10;
+      }
+
+      #searchInput {
+        padding: 10px 15px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        width: 300px;
+        font-size: 1rem;
+        z-index: 10;
+        position: relative;
+      }
+
+      .categories {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .category-btn {
+        padding: 8px 12px;
+        background-color: #48a2d6;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .category-btn.active,
+      .category-btn:hover {
+        background-color: #2b78a1;
+      }
+
+      .episodes-cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 20px;
+      }
+
+      .episode-card {
+        display: inline-block;
+        width: 200px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        overflow: hidden;
+        text-decoration: none;
+        color: black;
+        background: #f9f9f9;
+      }
+
+      .episode-card img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .epi-content {
+        padding: 10px;
+      }
+
+      .title {
+        font-weight: bold;
+        font-size: 1rem;
+      }
+
+      .desc {
+        font-size: 0.9rem;
+        color: #555;
+      }
+
+      /* Ẩn cover nếu đè lên */
+      .cover {
+        display: none;
+      }
+      .categories {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="episode-container">
+      <!-- ảnh cover tạm ẩn nếu nó che input -->
+      <!-- <img src="img/logo.png" alt="" class="cover" /> -->
+
+      <nav class="navigation episode-nav">
+        <div class="logo">
+          <img src="img/logo.png" alt="" />
+        </div>
+        <ul class="navbar">
+          <li class="nav-link"><a href="index.html">Trang Chủ</a></li>
+          <li class="nav-link"><a href="series.html">Nổi Bật</a></li>
+          <li class="nav-link active">
+            <a href="categoria.html">Phân Loại</a>
+          </li>
+          <li class="nav-link"><a href="about.html">Khác</a></li>
+        </ul>
+      </nav>
+
+      <!-- Search & Filter -->
+      <div class="search-filter-bar">
+        <input type="text" id="searchInput" placeholder="Tìm tập phim..." />
+        <div class="categories">
+          <!-- Hàng 1: thể loại phổ biến -->
+          <button class="category-btn active" data-category="all">
+            Tất cả
+          </button>
+          <button class="category-btn" data-category="action">Hành động</button>
+          <button class="category-btn" data-category="adventure">
+            Phiêu lưu
+          </button>
+          <button class="category-btn" data-category="comedy">Hài</button>
+          <button class="category-btn" data-category="romance">Tình cảm</button>
+          <button class="category-btn" data-category="drama">Tâm lý</button>
+          <button class="category-btn" data-category="school">Học đường</button>
+          <button class="category-btn" data-category="sports">Thể thao</button>
+          <button class="category-btn" data-category="slice-of-life">
+            Đời thường
+          </button>
+          <button class="category-btn" data-category="family">Gia đình</button>
+        </div>
+
+        <div class="categories">
+          <!-- Hàng 2: các thể loại đặc biệt / phụ -->
+          <button class="category-btn" data-category="fantasy">
+            Giả tưởng
+          </button>
+          <button class="category-btn" data-category="sci-fi">
+            Khoa học viễn tưởng
+          </button>
+          <button class="category-btn" data-category="supernatural">
+            Siêu nhiên
+          </button>
+          <button class="category-btn" data-category="mystery">Bí ẩn</button>
+          <button class="category-btn" data-category="horror">Kinh dị</button>
+          <button class="category-btn" data-category="magic">Phép thuật</button>
+          <button class="category-btn" data-category="mecha">Robot</button>
+          <button class="category-btn" data-category="historical">
+            Lịch sử
+          </button>
+          <button class="category-btn" data-category="martial-arts">
+            Võ thuật
+          </button>
+          <button class="category-btn" data-category="music">Âm nhạc</button>
+          <button class="category-btn" data-category="game">Trò chơi</button>
+          <button class="category-btn" data-category="kids">Thiếu nhi</button>
+        </div>
+      </div>
+
+      <!-- Episode Section -->
+      <div class="episode-section">
+        <h1 class="topic" style="padding-left: 30px">
+          Rainbow‑Z Movies Series
+        </h1>
+        <div class="epi" style="padding-left: 30px">Tổng số tập: 220</div>
+
+        <div class="episodes-cards">
+          <!-- Thẻ phim -->
+          <a href="#" class="episode-card" data-category="action">
+            <img src="img/num1.jpg" alt="" />
+            <div class="epi-content">
+              <div class="title">Naruto Uzumaki</div>
+              <p class="desc">Hành trình ninja của Naruto</p>
+            </div>
+          </a>
+
+          <a href="#" class="episode-card" data-category="comedy">
+            <img src="img/num2.jpg" alt="" />
+            <div class="epi-content">
+              <div class="title">Crayon Shin-chan</div>
+              <p class="desc">Nhóc tỳ lém lỉnh</p>
+            </div>
+          </a>
+
+          <a href="#" class="episode-card" data-category="romance">
+            <img src="img/num3.jpg" alt="" />
+            <div class="epi-content">
+              <div class="title">Your Name</div>
+              <p class="desc">Tình yêu xuyên thời gian</p>
+            </div>
+          </a>
+
+          <a href="#" class="episode-card" data-category="action">
+            <img src="img/num4.jpg" alt="" />
+            <div class="epi-content">
+              <div class="title">Attack on Titan</div>
+              <p class="desc">Chiến đấu với Titan</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const searchInput = document.getElementById("searchInput");
+      const categoryButtons = document.querySelectorAll(".category-btn");
+      const episodeCards = document.querySelectorAll(".episode-card");
+
+      let currentCategory = "all";
+
+      searchInput.addEventListener("input", filterEpisodes);
+
+      categoryButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          categoryButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentCategory = btn.dataset.category;
+          filterEpisodes();
+        });
+      });
+
+      function filterEpisodes() {
+        const keyword = searchInput.value.toLowerCase();
+
+        episodeCards.forEach((card) => {
+          const title = card.querySelector(".title").textContent.toLowerCase();
+          const category = card.dataset.category;
+
+          const matchesCategory =
+            currentCategory === "all" || currentCategory === category;
+          const matchesSearch = title.includes(keyword);
+
+          card.style.display =
+            matchesCategory && matchesSearch ? "inline-block" : "none";
+        });
+      }
+
+      // Khởi động khi load xong
+      window.addEventListener("DOMContentLoaded", filterEpisodes);
+    </script>
+  </body>
+</html>
